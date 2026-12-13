@@ -1,0 +1,88 @@
+<!--          FPGA arcade hardware by Jotego
+
+              This core is available for hardware compatible with MiST and MiSTer
+              Other FPGA systems may be supported by the time you read this.
+              This work is not mantained by the MiSTer project. Please contact the
+              core author for issues and updates.
+
+              (c) Jose Tejada, 2026. Please support this research
+              Patreon: https://patreon.com/jotego
+
+              The author does not endorse or participate in illegal distribution
+              of copyrighted material. This work can be used with compatible
+              software. This software can be homebrew projects or legally
+              obtained memory dumps of compatible games.
+
+              This file license is GNU GPLv2.
+              You can read the whole license file in
+              https://opensource.org/licenses/gpl-2.0.php
+
+-->
+
+<misterromdescription>
+    <about author="Andrea Bogazzi" webpage="https://patreon.com/jotego" twitter="@topapate" source="https://jotego/jtcores"/>
+    <rotation>vertical (ccw)</rotation>
+    <name>Space Position (Japan)</name>
+    <setname>spcpostn</setname>
+    <mameversion>0282</mameversion>
+    <year>1986</year>
+    <manufacturer>Sega / Nasco</manufacturer>
+    <players>2</players>
+    <rbf>jtangelk</rbf>
+    <joystick>8</joystick>
+    <region>Japan</region>
+    <rom index="0" zip="spcpostn.zip" md5="None">
+        <!--  -->
+        <part>
+            01 00 00 00 </part>
+        <!-- maincpu - starts at 0x0 - length 0x8000 (15 bits) -->
+        <part name="epr-10125.c10" crc="bffd38c6"/>
+        <!-- banked_roms - starts at 0x8000 - length 0x28000 (18 bits) -->
+        <part name="epr-10120.c1" crc="d6399f99"/>
+        <part name="epr-10121.c2" crc="d4861560"/>
+        <part name="epr-10122.c3" crc="7a1bff1b"/>
+        <part name="epr-10123.c4" crc="6aed2925"/>
+        <part name="epr-10124.c5" crc="a1d7ae6b"/>
+        <!-- JTFRAME_BA1_START -->
+        <!-- audiocpu - starts at 0x30000 - length 0x8000 (15 bits) -->
+        <part name="epr-10126.d4" crc="ab17f852"/>
+        <!-- CHAR_START -->
+        <!-- chars - starts at 0x38000 - length 0x8000 (15 bits) -->
+        <part name="epr-10133.17" crc="642e6609"/>
+        <!-- JTFRAME_BA2_START -->
+        <!-- bgtiles_top - starts at 0x40000 - length 0x30000 (18 bits) -->
+        <part name="epr-10132.16" crc="2df8b1bd"/>
+        <part name="epr-10131.15" crc="de223817"/>
+        <part name="epr-10130.14" crc="b68fcb36"/>
+        <part repeat="0x18000"> 00</part>
+        <!-- SPC_BG1_START -->
+        <!-- bgtiles_bottom - starts at 0x70000 - length 0x10000 (16 bits) -->
+        <part name="epr-10129.08" crc="a6f21023" length="0x8000"/>
+        <part repeat="0x8000"> FF</part>
+        <!-- JTFRAME_BA3_START -->
+        <!-- sprites - starts at 0x80000 - length 0x10000 (16 bits) -->
+        <interleave output="16">
+            <part name="epr-10135.19" crc="0685c4fa" map="01" length="0x8000"/>
+            <part name="epr-10134.18" crc="c674ff88" map="10" length="0x8000"/>
+        </interleave>
+        <!-- Total 0x90000 bytes - 576 kBytes -->
+    </rom>
+    <!-- Vertical screen. Orientation reversed. -->
+    <rom index="1">
+        <part>05 80</part>
+    </rom>
+    <switches page_id="1" page_name="Switches" base="16" default="ff,ab,ff">
+        <I40/>
+        <dip name="Coin A" bits="0,3" ids="Free Play,4/3,4/1,3/4,3/2,3/1,2/5,2/3,2/1,1/7,1/6,1/5,1/4,1/3,1/2,1/1"/>
+        <dip name="Coin B" bits="4,7" ids="Off,4/3,4/1,3/4,3/2,3/1,2/5,2/3,2/1,1/7,1/6,1/5,1/4,1/3,1/2,1/1"/>
+        <I41/>
+        <dip name="Allow Continue" bits="8" ids="Yes,No"/>
+        <dip name="Obstruction Car" bits="9" ids="Hard,Normal"/>
+        <dip name="Time Limit" bits="10,11" ids="1:10,1:20,1:30,1:40"/>
+        <dip name="Power Down" bits="12,13" ids="Fastest,Fast,Normal,Slow"/>
+        <dip name="Demo Sounds" bits="14" ids="On,Off"/>
+        <I80/>
+        <dip name="Service Mode" bits="23" ids="On,Off"/>
+    </switches>
+    <buttons names="Button 1,Button 2,-,-,Start,Coin,Core credits,Test,Service" default="A,B,Start,Select,L2,R2,L3" count="2"/>
+</misterromdescription>

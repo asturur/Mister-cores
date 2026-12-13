@@ -1,0 +1,88 @@
+<!--          FPGA arcade hardware by Jotego
+
+              This core is available for hardware compatible with MiST and MiSTer
+              Other FPGA systems may be supported by the time you read this.
+              This work is not mantained by the MiSTer project. Please contact the
+              core author for issues and updates.
+
+              (c) Jose Tejada, 2026. Please support this research
+              Patreon: https://patreon.com/jotego
+
+              The author does not endorse or participate in illegal distribution
+              of copyrighted material. This work can be used with compatible
+              software. This software can be homebrew projects or legally
+              obtained memory dumps of compatible games.
+
+              This file license is GNU GPLv2.
+              You can read the whole license file in
+              https://opensource.org/licenses/gpl-2.0.php
+
+-->
+
+<misterromdescription>
+    <about author="jotego,Andrea Bogazzi" webpage="https://patreon.com/jotego" twitter="@topapate" source="https://jotego/jtcores"/>
+    <rotation>horizontal</rotation>
+    <name>Chack&apos;n Pop</name>
+    <setname>chaknpop</setname>
+    <mameversion>0282</mameversion>
+    <year>1983</year>
+    <manufacturer>Taito Corporation</manufacturer>
+    <players>2</players>
+    <rbf>jtchkpop</rbf>
+    <joystick>8</joystick>
+    <region>World</region>
+    <rom index="0" zip="chaknpop.zip" md5="None">
+        <!-- maincpu - starts at 0x0 - length 0xC000 (16 bits) -->
+        <part name="ao4_01.ic28" crc="386fe1c8"/>
+        <part name="ao4_02.ic27" crc="5562a6a7"/>
+        <part name="ao4_03.ic26" crc="3e2f0a9c"/>
+        <part name="ao4_04.ic25" crc="5209c7d4"/>
+        <part repeat="0x2000"> FF</part>
+        <part name="ao4_05.ic3" crc="8720e024"/>
+        <!-- JTFRAME_BA1_START -->
+        <!-- chars - starts at 0xC000 - length 0x4000 (14 bits) -->
+        <interleave output="16">
+            <part name="ao4_09.ic98" crc="757a723a" map="01"/>
+            <part name="ao4_10.ic97" crc="3e3fd608" map="10"/>
+        </interleave>
+        <!-- OBJ_START -->
+        <!-- sprites - starts at 0x10000 - length 0x4000 (14 bits) -->
+        <interleave output="16">
+            <part name="ao4_08.ic14" crc="5575a021" map="01"/>
+            <part name="ao4_07.ic15" crc="ae687c18" map="10"/>
+        </interleave>
+        <!-- JTFRAME_PROM_START -->
+        <!-- mcu - starts at 0x14000 - length 0x800 (11 bits) -->
+        <part name="ao4_06.ic23" crc="9c78c24c"/>
+        <!-- PALETTE_START -->
+        <!-- proms - starts at 0x14800 - length 0x800 (11 bits) -->
+        <part name="ao4-11.ic96" crc="9bf0e85f"/>
+        <part name="ao4-12.ic95" crc="954ce8fc"/>
+        <!-- Total 0x15000 bytes - 84 kBytes -->
+    </rom>
+    <rom index="1">
+        <part>00 80</part>
+    </rom>
+    <switches page_id="1" page_name="Switches" base="16" default="00,4f,7d">
+        <DSWA/>
+        <dip name="Coin A" bits="0,3" ids="1/1,1/2,1/3,1/4,1/5,1/6,1/7,1/8,2/1,3/1,4/1,5/1,6/1,7/1,8/1,9/1"/>
+        <dip name="Coin B" bits="4,7" ids="1/1,1/2,1/3,1/4,1/5,1/6,1/7,1/8,2/1,3/1,4/1,5/1,6/1,7/1,8/1,9/1"/>
+        <DSWB/>
+        <dip name="Bonus Life" bits="8,9" ids="80k &amp; *100k,60k &amp; *100k,40k &amp; *100k,20k &amp; *100k"/>
+        <dip name="Free Play" bits="10" ids="On,Off"/>
+        <dip name="Lives" bits="11,12" ids="6,3,2,1"/>
+        <dip name="Training/Diff." bits="13" ids="Off / 10 min,On / 7 min"/>
+        <dip name="Flip Screen" bits="14" ids="On,Off"/>
+        <dip name="Cabinet" bits="15" ids="Upright,Cocktail"/>
+        <DSWC/>
+        <dip name="Language" bits="16" ids="English,Japanese"/>
+        <dip name="Demo Sounds" bits="17" ids="On,Off"/>
+        <dip name="Super Chack&apos;n" bits="18" ids="1st Chance,pi"/>
+        <dip name="Endless (Cheat)" bits="19" ids="On,Off"/>
+        <dip name="Credit Info" bits="20" ids="Off,On"/>
+        <dip name="Show Year" bits="21" ids="Off,On"/>
+        <dip name="Infinite (Cheat)" bits="22" ids="On,Off"/>
+        <dip name="Coinage" bits="23" ids="1 Way,2 Way"/>
+    </switches>
+    <buttons names="Bomb,Bomb,Start,Coin,Core credits,Test,Service" default="A,B,Start,Select,L2,R2,L3" count="2"/>
+</misterromdescription>

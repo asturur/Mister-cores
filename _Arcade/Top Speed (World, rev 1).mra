@@ -1,0 +1,114 @@
+<!--          FPGA arcade hardware by Jotego
+
+              This core is available for hardware compatible with MiST and MiSTer
+              Other FPGA systems may be supported by the time you read this.
+              This work is not mantained by the MiSTer project. Please contact the
+              core author for issues and updates.
+
+              (c) Jose Tejada, 2026. Please support this research
+              Patreon: https://patreon.com/jotego
+
+              The author does not endorse or participate in illegal distribution
+              of copyrighted material. This work can be used with compatible
+              software. This software can be homebrew projects or legally
+              obtained memory dumps of compatible games.
+
+              This file license is GNU GPLv2.
+              You can read the whole license file in
+              https://opensource.org/licenses/gpl-2.0.php
+
+-->
+
+<misterromdescription>
+    <about author="Andrea Bogazzi" webpage="https://patreon.com/jotego" twitter="@topapate" source="https://jotego/jtcores"/>
+    <rotation>horizontal</rotation>
+    <name>Top Speed (World, rev 1)</name>
+    <setname>topspeed</setname>
+    <mameversion>0282</mameversion>
+    <year>1987</year>
+    <manufacturer>Taito Corporation Japan</manufacturer>
+    <players>1</players>
+    <rbf>jttopspe</rbf>
+    <joystick/>
+    <region>World</region>
+    <rom index="0" zip="topspeed.zip" md5="None">
+        <!-- maincpu - starts at 0x0 - length 0x100000 (20 bits) -->
+        <interleave output="16">
+            <part name="b14-68-1.11" crc="835659d9" map="01"/>
+            <part name="b14-67-1.9" crc="23f17616" map="10"/>
+        </interleave>
+        <part repeat="0x60000"> 00</part>
+        <interleave output="16">
+            <part name="b14-52.26" crc="e1b5b2a1" map="01"/>
+            <part name="b14-54.24" crc="172924d5" map="10"/>
+        </interleave>
+        <interleave output="16">
+            <part name="b14-53.25" crc="04a04f5f" map="01"/>
+            <part name="b14-55.23" crc="a1f15499" map="10"/>
+        </interleave>
+        <!-- JTFRAME_BA1_START -->
+        <!-- subcpu - starts at 0x100000 - length 0x20000 (17 bits) -->
+        <interleave output="16">
+            <part name="b14-70.81" crc="b720592b" map="01"/>
+            <part name="b14-69.80" crc="d652e300" map="10"/>
+        </interleave>
+        <!-- SND_START -->
+        <!-- audiocpu - starts at 0x120000 - length 0x20000 (17 bits) -->
+        <part name="b14-25.67" crc="9eab28ef"/>
+        <part repeat="0x10000"> 00</part>
+        <!-- ADPCM0_START -->
+        <!-- adpcm_0 - starts at 0x140000 - length 0x10000 (16 bits) -->
+        <part name="b14-28.103" crc="df11d0ae"/>
+        <!-- ADPCM1_START -->
+        <!-- adpcm_1 - starts at 0x150000 - length 0x10000 (16 bits) -->
+        <part name="b14-29.109" crc="7ad983e7"/>
+        <!-- JTFRAME_BA2_START -->
+        <!-- pc080sn - starts at 0x160000 - length 0x40000 (18 bits) -->
+        <interleave output="16">
+            <part name="b14-06.52" crc="b4e2536e" map="01"/>
+            <part name="b14-07.54" crc="c6025fff" map="10"/>
+        </interleave>
+        <!-- JTFRAME_BA3_START -->
+        <!-- sprites - starts at 0x1A0000 - length 0x200000 (21 bits) -->
+        <interleave output="64">
+            <part name="b14-38.5" crc="de0c213e" map="00000001"/>
+            <part name="b14-36.13" crc="20a7c1b8" map="00000010"/>
+            <part name="b14-42.6" crc="ab51f53c" map="00000100"/>
+            <part name="b14-40.14" crc="fa2a3cb3" map="00001000"/>
+            <part name="b14-46.7" crc="d489adf2" map="00010000"/>
+            <part name="b14-44.15" crc="9f6c030e" map="00100000"/>
+            <part name="b14-50.8" crc="ec1ef311" map="01000000"/>
+            <part name="b14-48.16" crc="30c7f265" map="10000000"/>
+        </interleave>
+        <interleave output="64">
+            <part name="b14-39.1" crc="798c28c5" map="00000001"/>
+            <part name="b14-37.9" crc="801b703b" map="00000010"/>
+            <part name="b14-43.2" crc="1e6d2b38" map="00000100"/>
+            <part name="b14-41.10" crc="09455a14" map="00001000"/>
+            <part name="b14-47.3" crc="b3a1f75b" map="00010000"/>
+            <part name="b14-45.11" crc="63e4ce03" map="00100000"/>
+            <part name="b14-51.4" crc="35041c5f" map="01000000"/>
+            <part name="b14-49.12" crc="32ba4265" map="10000000"/>
+        </interleave>
+        <!-- Total 0x3A0000 bytes - 3712 kBytes -->
+    </rom>
+    <nvram index="2" size="282656"/>
+    <rom index="1">
+        <part>00 80</part>
+    </rom>
+    <switches page_id="1" page_name="Switches" base="24" default="ff,ff">
+        <DSWA/>
+        <dip name="Cabinet" bits="0,1" ids="Mini,Standard,Standard,Deluxe"/>
+        <dip name="Service Mode" bits="2" ids="On,Off"/>
+        <dip name="Demo Sounds" bits="3" ids="Off,On"/>
+        <dip name="Coin A" bits="4,5" ids="4/1,3/1,2/1,1/1"/>
+        <dip name="Coin B" bits="6,7" ids="1/6,1/4,1/3,1/2"/>
+        <DSWB/>
+        <dip name="Difficulty" bits="8,9" ids="Hardest,Hard,Easy,Medium"/>
+        <dip name="Initial Time" bits="10,11" ids="40 seconds,50 seconds,70 seconds,60 seconds"/>
+        <dip name="Nitros" bits="12,13" ids="5,4,2,3"/>
+        <dip name="Allow Continue" bits="14" ids="Yes,No"/>
+        <dip name="Continue Cost" bits="15" ids="Same as Start,Half Price"/>
+    </switches>
+    <buttons names="Accelerate,Brake,Nitro,Shifter,Start,Coin,Core credits,Test,Service" default="A,B,X,Y,Start,Select,L2,R2,L3" count="4"/>
+</misterromdescription>
