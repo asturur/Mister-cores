@@ -1,0 +1,94 @@
+<!--          FPGA arcade hardware by Jotego
+
+              This core is available for hardware compatible with MiST and MiSTer
+              Other FPGA systems may be supported by the time you read this.
+              This work is not mantained by the MiSTer project. Please contact the
+              core author for issues and updates.
+
+              (c) Jose Tejada, 2026. Please support this research
+              Patreon: https://patreon.com/jotego
+
+              The author does not endorse or participate in illegal distribution
+              of copyrighted material. This work can be used with compatible
+              software. This software can be homebrew projects or legally
+              obtained memory dumps of compatible games.
+
+              This file license is GNU GPLv2.
+              You can read the whole license file in
+              https://opensource.org/licenses/gpl-2.0.php
+
+-->
+
+<misterromdescription>
+    <about author="Andrea Bogazzi" webpage="https://patreon.com/jotego" twitter="@topapate" source="https://jotego/jtcores"/>
+    <rotation>horizontal</rotation>
+    <name>Full Throttle (Japan)</name>
+    <setname>fullthrl</setname>
+    <mameversion>0282</mameversion>
+    <year>1987</year>
+    <manufacturer>Taito Corporation</manufacturer>
+    <players>1</players>
+    <rbf>jttopspe</rbf>
+    <joystick/>
+    <region>Japan</region>
+    <rom index="0" zip="fullthrl.zip|topspeed.zip" md5="None">
+        <!-- maincpu - starts at 0x0 - length 0x100000 (20 bits) -->
+        <interleave output="16">
+            <part name="b14-68" crc="54cf6196" map="01"/>
+            <part name="b14-67" crc="284c943f" map="10"/>
+        </interleave>
+        <part repeat="0x60000"> 00</part>
+        <!-- Blank ends at 0x80000 -->
+        <part name="b14-05" crc="6557e9d8"/>
+        <!-- JTFRAME_BA1_START -->
+        <!-- subcpu - starts at 0x100000 - length 0x20000 (17 bits) -->
+        <interleave output="16">
+            <part name="b14-71" crc="f7081727" map="01"/>
+            <part name="b14-69.80" crc="d652e300" map="10"/>
+        </interleave>
+        <!-- SND_START -->
+        <!-- audiocpu - starts at 0x120000 - length 0x20000 (17 bits) -->
+        <part name="b14-25.67" crc="9eab28ef"/>
+        <part repeat="0x10000"> 00</part>
+        <!-- ADPCM0_START -->
+        <!-- adpcm_0 - starts at 0x140000 - length 0x10000 (16 bits) -->
+        <part name="b14-28.103" crc="df11d0ae"/>
+        <!-- ADPCM1_START -->
+        <!-- adpcm_1 - starts at 0x150000 - length 0x10000 (16 bits) -->
+        <part name="b14-29.109" crc="7ad983e7"/>
+        <!-- JTFRAME_BA2_START -->
+        <!-- pc080sn - starts at 0x160000 - length 0x40000 (18 bits) -->
+        <interleave output="16">
+            <part name="b14-06.52" crc="b4e2536e" map="01"/>
+            <part name="b14-07.54" crc="c6025fff" map="10"/>
+        </interleave>
+        <!-- JTFRAME_BA3_START -->
+        <!-- sprites - starts at 0x1A0000 - length 0x200000 (21 bits) -->
+        <interleave output="64">
+            <part name="b14-01" crc="84a56f37" map="00000012" length="0x80000"/>
+            <part name="b14-02" crc="6889186b" map="00001200" length="0x80000"/>
+            <part name="b14-03" crc="d1ed9e71" map="00120000" length="0x80000"/>
+            <part name="b14-04" crc="b63f0519" map="12000000" length="0x80000"/>
+        </interleave>
+        <!-- Total 0x3A0000 bytes - 3712 kBytes -->
+    </rom>
+    <nvram index="2" size="282656"/>
+    <rom index="1">
+        <part>00 80</part>
+    </rom>
+    <switches page_id="1" page_name="Switches" base="24" default="ff,ff">
+        <DSWA/>
+        <dip name="Cabinet" bits="0,1" ids="Mini,Standard,Standard,Deluxe"/>
+        <dip name="Service Mode" bits="2" ids="On,Off"/>
+        <dip name="Demo Sounds" bits="3" ids="Off,On"/>
+        <dip name="Coin A" bits="4,5" ids="2/3,2/1,1/2,1/1"/>
+        <dip name="Coin B" bits="6,7" ids="2/3,2/1,1/2,1/1"/>
+        <DSWB/>
+        <dip name="Difficulty" bits="8,9" ids="Hardest,Hard,Easy,Medium"/>
+        <dip name="Initial Time" bits="10,11" ids="40 seconds,50 seconds,70 seconds,60 seconds"/>
+        <dip name="Nitros" bits="12,13" ids="5,4,2,3"/>
+        <dip name="Allow Continue" bits="14" ids="Yes,No"/>
+        <dip name="Continue Cost" bits="15" ids="Same as Start,Half Price"/>
+    </switches>
+    <buttons names="Accelerate,Brake,Nitro,Shifter,Start,Coin,Core credits,Test,Service" default="A,B,X,Y,Start,Select,L2,R2,L3" count="4"/>
+</misterromdescription>

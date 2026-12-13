@@ -1,0 +1,84 @@
+<!--          FPGA arcade hardware by Jotego
+
+              This core is available for hardware compatible with MiST and MiSTer
+              Other FPGA systems may be supported by the time you read this.
+              This work is not mantained by the MiSTer project. Please contact the
+              core author for issues and updates.
+
+              (c) Jose Tejada, 2026. Please support this research
+              Patreon: https://patreon.com/jotego
+
+              The author does not endorse or participate in illegal distribution
+              of copyrighted material. This work can be used with compatible
+              software. This software can be homebrew projects or legally
+              obtained memory dumps of compatible games.
+
+              This file license is GNU GPLv2.
+              You can read the whole license file in
+              https://opensource.org/licenses/gpl-2.0.php
+
+-->
+
+<misterromdescription>
+    <about author="Andrea Bogazzi" webpage="https://patreon.com/jotego" twitter="@topapate" source="https://jotego/jtcores"/>
+    <rotation>horizontal</rotation>
+    <name>Popper (bootleg of Hard Head)</name>
+    <setname>pop_hh</setname>
+    <mameversion>0282</mameversion>
+    <year>1989</year>
+    <manufacturer>bootleg</manufacturer>
+    <players>2</players>
+    <rbf>jthrdhd</rbf>
+    <joystick>8</joystick>
+    <region>World</region>
+    <rom index="0" zip="pop_hh.zip|hardhead.zip" md5="None">
+        <!--  -->
+        <part>
+            01 00 00 00 </part>
+        <!-- maincpu - starts at 0x0 - length 0x48000 (19 bits) -->
+        <part name="1_27512.l6" crc="bb4aa9ac" length="0x8000" offset="0x8000"/>
+        <part name="1_27512.l6" crc="bb4aa9ac" length="0x8000"/>
+        <part name="2_27256.k6" crc="8fcc1248" length="0x8000"/>
+        <part name="p3" crc="3d24755e" length="0x8000"/>
+        <part name="p4" crc="0241ac79" length="0x8000"/>
+        <part name="p7" crc="beba8313" length="0x8000"/>
+        <part name="8_27256.k8" crc="87a8b4b4" length="0x8000"/>
+        <part name="p9" crc="2ad430c4" length="0x8000"/>
+        <part name="10_27256.i8" crc="84fc6574" length="0x8000"/>
+        <!-- JTFRAME_BA1_START -->
+        <!-- gfx1 - starts at 0x48000 - length 0x40000 (18 bits) -->
+        <part name="p5" crc="e9aa6fba"/>
+        <part name="p5" crc="e9aa6fba"/>
+        <part name="p6" crc="15d5f5dd"/>
+        <part name="p6" crc="15d5f5dd"/>
+        <part name="11_27256.d8" crc="3751b99d"/>
+        <part name="11_27256.d8" crc="3751b99d"/>
+        <part name="p12" crc="9582e6db"/>
+        <part name="p12" crc="9582e6db"/>
+        <!-- JTFRAME_BA2_START -->
+        <!-- samples - starts at 0x88000 - length 0x8000 (15 bits) -->
+        <part name="p14" crc="41314ac1"/>
+        <!-- JTFRAME_BA3_START -->
+        <!-- audiocpu - starts at 0x90000 - length 0x10000 (16 bits) -->
+        <part name="p13" crc="493c0b41"/>
+        <part repeat="0x8000"> 00</part>
+        <!-- Total 0xA0000 bytes - 640 kBytes -->
+    </rom>
+    <rom index="1">
+        <part>00 80</part>
+    </rom>
+    <switches page_id="1" page_name="Switches" base="16" default="fc,77">
+        <DSW1/>
+        <dip name="Demo Sounds" bits="0" ids="On,Off"/>
+        <dip name="Bonus Life" bits="1,3" ids="200K Every 100K,100K Every 100K,100K Every 50K,50K Every 50K,50K,20K,10K,No Bonus"/>
+        <dip name="Coinage" bits="4,6" ids="5/1,4/1,3/1,2/1,1/4,1/3,1/2,1/1"/>
+        <dip name="Invulnerability (Cheat)" bits="7" ids="On,Off"/>
+        <DSW2/>
+        <dip name="Flip Screen" bits="8" ids="On,Off"/>
+        <dip name="Cabinet" bits="9" ids="Cocktail,Upright"/>
+        <dip name="Play Together" bits="10" ids="No,Yes"/>
+        <dip name="Lives" bits="11,12" ids="5,4,3,2"/>
+        <dip name="Difficulty" bits="13,15" ids="Hardest,Very Hard,Harder,Normal,Moderate,Easy,Very Easy,Easiest"/>
+    </switches>
+    <buttons names="Jump,Attack,Start,Coin,Core credits,Test,Service" default="A,B,Start,Select,L2,R2,L3" count="2"/>
+</misterromdescription>

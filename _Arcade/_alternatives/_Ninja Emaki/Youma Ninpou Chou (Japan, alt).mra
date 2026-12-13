@@ -1,0 +1,108 @@
+<!--          FPGA arcade hardware by Jotego
+
+              This core is available for hardware compatible with MiST and MiSTer
+              Other FPGA systems may be supported by the time you read this.
+              This work is not mantained by the MiSTer project. Please contact the
+              core author for issues and updates.
+
+              (c) Jose Tejada, 2026. Please support this research
+              Patreon: https://patreon.com/jotego
+
+              The author does not endorse or participate in illegal distribution
+              of copyrighted material. This work can be used with compatible
+              software. This software can be homebrew projects or legally
+              obtained memory dumps of compatible games.
+
+              This file license is GNU GPLv2.
+              You can read the whole license file in
+              https://opensource.org/licenses/gpl-2.0.php
+
+-->
+
+<misterromdescription>
+    <about author="jotego" webpage="https://patreon.com/jotego" twitter="@topapate" source="https://jotego/jtcores"/>
+    <rotation>vertical (ccw)</rotation>
+    <name>Youma Ninpou Chou (Japan, alt)</name>
+    <setname>youma2</setname>
+    <mameversion>0282</mameversion>
+    <year>1986</year>
+    <manufacturer>Nichibutsu</manufacturer>
+    <players>2</players>
+    <rbf>jtnnjema</rbf>
+    <joystick>8</joystick>
+    <region>Japan</region>
+    <rom index="0" zip="youma2.zip|ninjemak.zip" md5="None">
+        <!-- byte 0: bit 0 = NB1414M4 fitted, bit 1 = Dangar cabinet
+  0[0]: m4_en      NB1414M4 text blitter fitted
+  0[1]: dangar     Dangar cabinet and service DIP -->
+        <part>
+            01 00 00 00 00 00 00 00
+        </part>
+        <!-- maincpu - starts at 0x0 - length 0x18000 (17 bits) -->
+        <part name="1.1d" crc="171dbe99"/>
+        <part name="2.3d" crc="e502d62a"/>
+        <part repeat="0x4000"> FF</part>
+        <part name="3.4d" crc="cb84745c"/>
+        <!-- BGMAP_START -->
+        <!-- bgmap - starts at 0x18000 - length 0x8000 (15 bits) -->
+        <interleave output="16">
+            <part name="ninjemak.7" crc="80c20d36" map="01"/>
+            <part name="ninjemak.6" crc="1da7a651" map="10"/>
+        </interleave>
+        <!-- JTFRAME_BA1_START -->
+        <!-- audiocpu - starts at 0x20000 - length 0xC000 (16 bits) -->
+        <part name="12.14b" crc="3d1cd329"/>
+        <part name="13.15b" crc="ac3a0b81"/>
+        <!-- JTFRAME_BA2_START -->
+        <!-- chars - starts at 0x2C000 - length 0x8000 (15 bits) -->
+        <part name="4.7d" crc="40aeffd8"/>
+        <!-- SCR_START -->
+        <!-- scr - starts at 0x34000 - length 0x20000 (17 bits) -->
+        <part name="ninjemak.8" crc="655f0a58"/>
+        <part name="ninjemak.9" crc="934e1703"/>
+        <part name="ninjemak.10" crc="955b5c45"/>
+        <part name="ninjemak.11" crc="bbd2e51c"/>
+        <!-- JTFRAME_BA3_START -->
+        <!-- obj - starts at 0x54000 - length 0x20000 (17 bits) -->
+        <interleave output="16">
+            <part name="ninjemak.16" crc="8df93fed" map="01"/>
+            <part name="ninjemak.14" crc="bff332d3" map="10"/>
+        </interleave>
+        <interleave output="16">
+            <part name="ninjemak.17" crc="a3efd0fc" map="01"/>
+            <part name="ninjemak.15" crc="56430ed4" map="10"/>
+        </interleave>
+        <!-- JTFRAME_PROM_START -->
+        <!-- m4rom - starts at 0x74000 - length 0x4000 (14 bits) -->
+        <part name="5.15d" crc="1b4f64aa"/>
+        <!-- proms - starts at 0x78000 - length 0x400 (10 bits) -->
+        <part name="bpr.6e" crc="8a62d4e4"/>
+        <part name="bpr.7e" crc="2ccf976f"/>
+        <part name="bpr.8e" crc="16b2a7a4"/>
+        <part name="bpr.2d" crc="23bade78"/>
+        <!-- objbank - starts at 0x78400 - length 0x100 (8 bits) -->
+        <part name="bpr.7f" crc="262d0809"/>
+        <!-- Total 0x78500 bytes - 481 kBytes -->
+    </rom>
+    <nvram index="2" size="2560"/>
+    <!-- Vertical screen. Orientation reversed. -->
+    <rom index="1">
+        <part>05 80</part>
+    </rom>
+    <switches page_id="1" page_name="Switches" base="16" default="ff,7c,ff">
+        <DSW1/>
+        <dip name="Lives" bits="0,1" ids="6,5,4,3"/>
+        <dip name="Bonus Life" bits="2,3" ids="50k &amp; *90k,20k &amp; *90k,50k &amp; *60k,20k &amp; *60k"/>
+        <dip name="Coin A" bits="4,5" ids="Free Play,2/1,1/2,1/1"/>
+        <dip name="Coin B" bits="6,7" ids="2/3,2/1,1/2,1/1"/>
+        <DSW2/>
+        <dip name="Demo Sounds" bits="8" ids="On,Off"/>
+        <dip name="Cabinet" bits="9" ids="Upright,Cocktail"/>
+        <dip name="Difficulty" bits="10" ids="Hard,Easy"/>
+        <dip name="Flip Screen" bits="13" ids="On,Off"/>
+        <dip name="Allow Continue" bits="14,15" ids="99 Times,5 Times,3 Times,No"/>
+        <SERVICE/>
+        <dip name="Service Mode" bits="17" ids="On,Off"/>
+    </switches>
+    <buttons names="Shot,Ninpo,-,Start,Coin,Core credits,Test,Service" default="A,B,Start,Select,L2,R2,L3" count="2"/>
+</misterromdescription>

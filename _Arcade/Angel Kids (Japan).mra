@@ -1,0 +1,88 @@
+<!--          FPGA arcade hardware by Jotego
+
+              This core is available for hardware compatible with MiST and MiSTer
+              Other FPGA systems may be supported by the time you read this.
+              This work is not mantained by the MiSTer project. Please contact the
+              core author for issues and updates.
+
+              (c) Jose Tejada, 2026. Please support this research
+              Patreon: https://patreon.com/jotego
+
+              The author does not endorse or participate in illegal distribution
+              of copyrighted material. This work can be used with compatible
+              software. This software can be homebrew projects or legally
+              obtained memory dumps of compatible games.
+
+              This file license is GNU GPLv2.
+              You can read the whole license file in
+              https://opensource.org/licenses/gpl-2.0.php
+
+-->
+
+<misterromdescription>
+    <about author="Andrea Bogazzi" webpage="https://patreon.com/jotego" twitter="@topapate" source="https://jotego/jtcores"/>
+    <rotation>vertical (ccw)</rotation>
+    <name>Angel Kids (Japan)</name>
+    <setname>angelkds</setname>
+    <mameversion>0282</mameversion>
+    <year>1988</year>
+    <manufacturer>Sega / Nasco?</manufacturer>
+    <players>2</players>
+    <rbf>jtangelk</rbf>
+    <joystick>8</joystick>
+    <region>Japan</region>
+    <rom index="0" zip="angelkds.zip" md5="None">
+        <!--  -->
+        <part>
+            00 00 00 00 </part>
+        <!-- maincpu - starts at 0x0 - length 0x8000 (15 bits) -->
+        <part name="epr-11428.c10" crc="90daacd2"/>
+        <!-- banked_roms - starts at 0x8000 - length 0x28000 (18 bits) -->
+        <part name="epr-11424.c1" crc="b55997f6"/>
+        <part name="epr-11425.c2" crc="299359de"/>
+        <part name="epr-11426.c3" crc="5fad8bd3"/>
+        <part name="epr-11427.c4" crc="ef920c74"/>
+        <part repeat="0x8000"> FF</part>
+        <!-- JTFRAME_BA1_START -->
+        <!-- audiocpu - starts at 0x30000 - length 0x8000 (15 bits) -->
+        <part name="epr-11429.d4" crc="0ca50a66"/>
+        <!-- CHAR_START -->
+        <!-- chars - starts at 0x38000 - length 0x8000 (15 bits) -->
+        <part name="epr-11446" crc="45052470"/>
+        <!-- JTFRAME_BA2_START -->
+        <!-- bgtiles_top - starts at 0x40000 - length 0x40000 (18 bits) -->
+        <part name="epr-11437" crc="a520b628"/>
+        <part name="epr-11436" crc="469ab216"/>
+        <part name="epr-11435" crc="b0f8c245"/>
+        <part name="epr-11434" crc="cbde81f5"/>
+        <part name="epr-11433" crc="b63fa414"/>
+        <part name="epr-11432" crc="00dc747b"/>
+        <part name="epr-11431" crc="ac2025af"/>
+        <part name="epr-11430" crc="d640f89e"/>
+        <!-- JTFRAME_BA3_START -->
+        <!-- sprites - starts at 0x80000 - length 0x10000 (16 bits) -->
+        <interleave output="16">
+            <part name="epr-11448.h7" crc="05dab626" map="01" length="0x8000"/>
+            <part name="epr-11447.f7" crc="b3afc5b3" map="10" length="0x8000"/>
+        </interleave>
+        <!-- Total 0x90000 bytes - 576 kBytes -->
+    </rom>
+    <!-- Vertical screen. Orientation reversed. -->
+    <rom index="1">
+        <part>05 C0</part>
+    </rom>
+    <switches page_id="1" page_name="Switches" base="16" default="ff,f8,ff">
+        <I40/>
+        <dip name="Coin B" bits="0,3" ids="Free Play,1/1,1/1,1/1,2/1,2/1,2/1,4/1,3/1,2/1,1/6,1/5,1/4,1/3,1/2,1/1"/>
+        <dip name="Coin A" bits="4,7" ids="Free Play,1/1,1/1,1/1,2/1,2/1,2/1,4/1,3/1,2/1,1/6,1/5,1/4,1/3,1/2,1/1"/>
+        <I41/>
+        <dip name="Cabinet" bits="8" ids="Upright,Cocktail"/>
+        <dip name="High Score Characters" bits="9" ids="3,10"/>
+        <dip name="Bonus (10k)" bits="10,11" ids="None,10/20/50,5/10/20/50,2/5/10/20/50"/>
+        <dip name="Lives" bits="12,13" ids="99,5,4,3"/>
+        <dip name="Difficulty" bits="14,15" ids="Very Hard,Easy,Hard,Very Easy"/>
+        <I80/>
+        <dip name="Service Mode" bits="23" ids="On,Off"/>
+    </switches>
+    <buttons names="Right Up,Right Down,Right Left,Right Right,Start,Coin,Core credits,Test,Service" default="X,B,Y,A,Start,Select,L2,R2,L3" count="4"/>
+</misterromdescription>

@@ -1,0 +1,106 @@
+<!--          FPGA arcade hardware by Jotego
+
+              This core is available for hardware compatible with MiST and MiSTer
+              Other FPGA systems may be supported by the time you read this.
+              This work is not mantained by the MiSTer project. Please contact the
+              core author for issues and updates.
+
+              (c) Jose Tejada, 2026. Please support this research
+              Patreon: https://patreon.com/jotego
+
+              The author does not endorse or participate in illegal distribution
+              of copyrighted material. This work can be used with compatible
+              software. This software can be homebrew projects or legally
+              obtained memory dumps of compatible games.
+
+              This file license is GNU GPLv2.
+              You can read the whole license file in
+              https://opensource.org/licenses/gpl-2.0.php
+
+-->
+
+<misterromdescription>
+    <about author="jotego" webpage="https://patreon.com/jotego" twitter="@topapate" source="https://jotego/jtcores"/>
+    <rotation>vertical (ccw)</rotation>
+    <name>Cosmo Police Galivan (12-11-1985)</name>
+    <setname>galivan3</setname>
+    <mameversion>0282</mameversion>
+    <year>1985</year>
+    <manufacturer>Nichibutsu</manufacturer>
+    <players>2</players>
+    <rbf>jtnnjema</rbf>
+    <joystick>8</joystick>
+    <region>World</region>
+    <rom index="0" zip="galivan3.zip|galivan.zip" md5="None">
+        <!-- byte 0: bit 0 = NB1414M4 fitted, bit 1 = Dangar cabinet
+  0[0]: m4_en      NB1414M4 text blitter fitted
+  0[1]: dangar     Dangar cabinet and service DIP -->
+        <part>
+            00 00 00 00 00 00 00 00
+        </part>
+        <!-- maincpu - starts at 0x0 - length 0x18000 (17 bits) -->
+        <part name="e-1.1b" crc="d8cc72b8"/>
+        <part name="e-2.3b" crc="9e5b3157"/>
+        <part repeat="0x4000"> FF</part>
+        <part name="gv3.4b" crc="82f0c5e6"/>
+        <part repeat="0x4000"> FF</part>
+        <!-- BGMAP_START -->
+        <!-- bgmap - starts at 0x18000 - length 0x8000 (15 bits) -->
+        <interleave output="16">
+            <part name="gv6.19d" crc="da38168b" map="01"/>
+            <part name="gv5.17d" crc="22492d2a" map="10"/>
+        </interleave>
+        <!-- JTFRAME_BA1_START -->
+        <!-- audiocpu - starts at 0x20000 - length 0xC000 (16 bits) -->
+        <part name="gv11.14b" crc="05f1a0e3"/>
+        <part name="gv12.15b" crc="5b7a0d6d"/>
+        <!-- JTFRAME_BA2_START -->
+        <!-- chars - starts at 0x2C000 - length 0x8000 (15 bits) -->
+        <part name="gv4.13d" crc="162490b4"/>
+        <part repeat="0x4000"> FF</part>
+        <!-- SCR_START -->
+        <!-- scr - starts at 0x34000 - length 0x20000 (17 bits) -->
+        <part name="gv7.14f" crc="eaa1a0db"/>
+        <part name="gv8.15f" crc="f174a41e"/>
+        <part name="gv9.17f" crc="edc60f5d"/>
+        <part name="gv10.19f" crc="41f27fca"/>
+        <!-- JTFRAME_BA3_START -->
+        <!-- obj - starts at 0x54000 - length 0x20000 (17 bits) -->
+        <interleave output="16">
+            <part name="gv14.4f" crc="03e2229f" map="01"/>
+            <part name="gv13.1f" crc="bca9e66b" map="10"/>
+        </interleave>
+        <part repeat="0x10000"> FF</part>
+        <!-- JTFRAME_PROM_START -->
+        <!-- m4rom - starts at 0x74000 - length 0x4000 (14 bits) -->
+        <part repeat="0x4000"> FF</part>
+        <!-- proms - starts at 0x78000 - length 0x400 (10 bits) -->
+        <part name="mb7114e.9f" crc="de782b3e"/>
+        <part name="mb7114e.10f" crc="0ae2a857"/>
+        <part name="mb7114e.11f" crc="7ba8b9d1"/>
+        <part name="mb7114e.2d" crc="75466109"/>
+        <!-- objbank - starts at 0x78400 - length 0x100 (8 bits) -->
+        <part name="mb7114e.7f" crc="06538736"/>
+        <!-- Total 0x78500 bytes - 481 kBytes -->
+    </rom>
+    <nvram index="2" size="2560"/>
+    <!-- Vertical screen. Orientation reversed. -->
+    <rom index="1">
+        <part>05 80</part>
+    </rom>
+    <switches page_id="1" page_name="Switches" base="16" default="df,ff">
+        <DSW1/>
+        <dip name="Lives" bits="0,1" ids="6,5,4,3"/>
+        <dip name="Bonus Life" bits="2,3" ids="50k &amp; *90k,20k &amp; *90k,50k &amp; *60k,20k &amp; *60k"/>
+        <dip name="Demo Sounds" bits="4" ids="Off,On"/>
+        <dip name="Cabinet" bits="5" ids="Upright,Cocktail"/>
+        <dip name="Infinite Power" bits="6" ids="On,Off"/>
+        <dip name="Infinite Life" bits="7" ids="On,Off"/>
+        <DSW2/>
+        <dip name="Coin A" bits="8,9" ids="Free Play,2/1,1/2,1/1"/>
+        <dip name="Coin B" bits="10,11" ids="3/1,2/3,1/6,1/3"/>
+        <dip name="Difficulty" bits="12" ids="Hard,Easy"/>
+        <dip name="Flip Screen" bits="13" ids="On,Off"/>
+    </switches>
+    <buttons names="Shot,Jump,Hang,Start,Coin,Core credits,Test,Service" default="A,B,X,Start,Select,L2,R2,L3" count="3"/>
+</misterromdescription>
