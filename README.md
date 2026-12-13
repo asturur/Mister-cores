@@ -73,6 +73,41 @@ Covers
 - Final lap R
 - Speed Racer
 
+### JTANGELK
+Covers
+- Angel Kids
+- Space Position
+
+### JTCHKPOP
+Covers
+- Chack'n Pop
+
+### JTBACKFI
+Covers
+- Backfire!
+
+### JTHRDHD
+Covers
+- Hard Head
+- Popper
+
+### JTNNJEMA
+Covers
+- Ninja Emaki / Youma Ninpou Chou
+- Cosmo Police Galivan
+- Ufo Robo Dangar
+
+### JTTOPSPE
+Covers
+- Top Speed
+- Full Throttle
+
+### JTTMBLPP
+Covers
+- Tumble Pop
+- Super Burger Time
+- China Town
+
 ## Installation
 - Add the below line to your `downloader.ini`. After doing that, Update and Update_All will grab the cores the next time you run them.
 
