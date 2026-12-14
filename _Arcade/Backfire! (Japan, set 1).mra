@@ -31,7 +31,7 @@
     <rbf>jtbackfi</rbf>
     <joystick>8</joystick>
     <region>Japan</region>
-    <rom index="0" zip="backfire.zip" md5="None">
+    <rom index="0" zip="backfire.zip" md5="None" address="0x30000000">
         <!-- maincpu - starts at 0x0 - length 0x100000 (20 bits) -->
         <interleave output="32">
             <part name="ra01-0.3j" crc="447cb57b" map="0012" length="0x80000"/>
